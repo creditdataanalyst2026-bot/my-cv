@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="cv">Loading…</main>
+
+  <section id="chat" class="chat" hidden>
+    <h2>Ask me about my experience</h2>
+    <div class="chips"></div>
+    <div class="chat-log" aria-live="polite"></div>
+    <form class="chat-form">
+      <input name="q" maxlength="200" placeholder="e.g. What tools have you used?" autocomplete="off" required>
+      <button>Ask</button>
+    </form>
+    <p class="note">Answers were prepared by AI from this CV and checked by code. For anything else, please email me.</p>
+  </section>
+
+  <script>
+    // Escape text so nothing in cv.json can break the page
+    const esc = s => String(s ?? "").replace(/[&<>"]/g, c =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    // ---------- 1. Render the CV from cv.json ----------
+    fetch("cv.json")
+      .then(r => r.json())
+      .then(cv => {
+        document.title = `${cv.name} — ${cv.title}`;
+        const links = Object.entries(cv.links || {})
+          .map(([label, url]) => `<a href="${esc(url)}">${esc(label)}</a>`).join(" · ");
+        const jobs = cv.experience.map(j => `
+          <article>
+            <h3>${esc(j.role)} — ${esc(j.company)}</h3>
+            <p class="dates">${esc(j.start)} – ${esc(j.end)}</p>
+            <ul>${j.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+          </article>`).join("");
+        const projects = (cv.projects || []).map(p => `
+          <article>
+            <h3>${p.url ? `<a href="${esc(p.url)}">${esc(p.name)}</a>` : esc(p.name)}</h3>
+            <p>${esc(p.description)}</p>
+            <p class="tags">${(p.tech || []).map(esc).join(" · ")}</p>
+          </article>`).join("");
+        const edu = cv.education.map(e =>
+          `<li><strong>${esc(e.qualification)}</strong>, ${esc(e.institution)} (${esc(e.year)})</li>`).join("");
+
+        document.getElementById("cv").innerHTML = `
+          <header>
+            <h1>${esc(cv.name)}</h1>
+            <p class="title">${esc(cv.title)} · ${esc(cv.location)}</p>
+            <p><a href="mailto:${esc(cv.email)}">${esc(cv.email)}</a>${links ? " · " + links : ""}</p>
+          </header>
+          <section><h2>Profile</h2><p>${esc(cv.summary)}</p></section>
+          <section><h2>Skills</h2>
+            <ul class="skills">${cv.skills.map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>
+          <section><h2>Experience</h2>${jobs}</section>
+          ${projects ? `<section><h2>Projects</h2>${projects}</section>` : ""}
+          <section><h2>Education</h2><ul>${edu}</ul></section>`;
+      })
+      .catch(err => {
+        document.getElementById("cv").textContent = "Could not load cv.json: " + err.message;
+      });
+
+    // ---------- 2. The chatbot, using answers prepared by GitHub Actions ----------
+    const STOP = new Set("a an and are as at be by can do does for from has have he her his how i in is it me my of on or she that the their they this to was what when where which who why will with you your".split(" "));
+    const words = s => String(s).toLowerCase().match(/[a-z0-9+#.]+/g)?.filter(w => !STOP.has(w)) || [];
+
+    fetch("chat.json")
+      .then(r => r.json())
+      .then(chat => {
+        const box = document.getElementById("chat");
+        const log = box.querySelector(".chat-log");
+        const add = (who, text) => {
+          const p = document.createElement("p");
+          p.className = who;
+          p.textContent = text;   // textContent, never innerHTML, so answers can't inject code
+          log.appendChild(p);
+          p.scrollIntoView({ block: "nearest" });
+        };
+        const answer = question => {
+          const asked = new Set(words(question));
+          let best = null, bestScore = 0;
+          for (const item of chat.qa) {
+            const vocab = new Set([...words(item.question), ...words((item.keywords || []).join(" "))]);
+            let score = 0;
+            asked.forEach(w => { if (vocab.has(w)) score++; });
+            if (score > bestScore) { best = item; bestScore = score; }
+          }
+          add("you", question);
+          add("bot", best ? best.answer
+            : `I don't have that in my CV. Please email me at ${chat.email} and I'll get back to you.`);
+        };
+
+        chat.qa.slice(0, 4).forEach(item => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = item.question;
+          b.onclick = () => answer(item.question);
+          box.querySelector(".chips").appendChild(b);
+        });
+        box.querySelector("form").addEventListener("submit", e => {
+          e.preventDefault();
+          const q = e.target.q.value.trim();
+          e.target.q.value = "";
+          if (q) answer(q);
+        });
+        box.hidden = false;
+      })
+      .catch(() => { /* no chat.json yet: the CV still shows, the chatbot stays hidden */ });
+  </script>
+</body>
+</html>

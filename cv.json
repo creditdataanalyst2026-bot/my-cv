@@ -1,0 +1,50 @@
+{
+  "name": "Alex Morgan",
+  "title": "Junior Data Analyst",
+  "location": "Manchester, UK",
+  "email": "alex.morgan.jobs@example.com",
+  "links": {
+    "GitHub": "https://github.com/alexmorgan",
+    "LinkedIn": "https://www.linkedin.com/in/alexmorgan"
+  },
+  "summary": "Data analyst with two years' experience turning messy operational data into clear dashboards. Comfortable with SQL, Python and Power BI, and known for explaining numbers to non-technical teams.",
+  "skills": ["SQL", "Python", "pandas", "Power BI", "Excel", "Data cleaning", "Stakeholder communication", "Git"],
+  "experience": [
+    {
+      "role": "Data Analyst",
+      "company": "Northway Logistics",
+      "start": "2024-03",
+      "end": "present",
+      "bullets": [
+        "Built a Power BI dashboard tracking 40,000 weekly deliveries, used by 12 depot managers",
+        "Automated a weekly Excel report with Python, saving 6 hours of manual work per week",
+        "Cleaned and merged three legacy customer databases into one SQL table"
+      ]
+    },
+    {
+      "role": "Operations Assistant",
+      "company": "Brightside Retail",
+      "start": "2022-09",
+      "end": "2024-02",
+      "bullets": [
+        "Maintained stock records for 3 stores using Excel",
+        "Flagged recurring stock errors that cut write-offs by 15% over six months"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "AI CV Chatbot",
+      "description": "This site: a CV with a chatbot and a job-application agent, built with GitHub Pages, GitHub Actions and free models on OpenRouter.",
+      "tech": ["GitHub Pages", "GitHub Actions", "OpenRouter"],
+      "url": ""
+    }
+  ],
+  "education": [
+    {
+      "qualification": "BSc Business Management",
+      "institution": "University of Salford",
+      "year": "2022"
+    }
+  ]
+}
