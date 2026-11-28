@@ -1,50 +1,43 @@
 {
   "name": "Richard Awe",
-  "title": "Junior Data Analyst",
-  "location": "Manchester, UK",
-  "email": "alex.morgan.jobs@example.com",
-  "links": {
-    "GitHub": "https://github.com/alexmorgan",
-    "LinkedIn": "https://www.linkedin.com/in/alexmorgan"
+  "contact": {
+    "phone": "07947292051",
+    "email": "richard3d7@gmail.com"
   },
-  "summary": "Data analyst with two years' experience turning messy operational data into clear dashboards. Comfortable with SQL, Python and Power BI, and known for explaining numbers to non-technical teams.",
-  "skills": ["SQL", "Python", "pandas", "Power BI", "Excel", "Data cleaning", "Stakeholder communication", "Git"],
+  "profile": "I have designed, managed and executed high-impact projects for major institutions in the UK, overseeing enterprise migrations, regulatory projects, solutions that reduced operational costs and increased client retention. I have completed projects in agile and waterfall environments, adopting software development lifecycle and strategic planning, achieving significant improvement in project delivery timelines and enhancing stakeholder relationships through clear communication. I have managed teams in diverse roles, fostering seamless communication between business and technical units while initiating a streamlined operational process that resulted in reduction in time-to-market for new products. I define my tasks with metrics ensuring the business goal is not lost in the design, development, delivery or distribution process.",
+  "keySkills": [
+    "Solution Design and Architecture",
+    "Change Management",
+    "Team Leadership, Coaching and Mentoring",
+    "Business Analysis",
+    "Stakeholder Management",
+    "Entrepreneurship and Commerciality"
+  ],
   "experience": [
     {
-      "role": "Data Analyst",
-      "company": "Northway Logistics",
-      "start": "2024-03",
-      "end": "present",
-      "bullets": [
-        "Built a Power BI dashboard tracking 40,000 weekly deliveries, used by 12 depot managers",
-        "Automated a weekly Excel report with Python, saving 6 hours of manual work per week",
-        "Cleaned and merged three legacy customer databases into one SQL table"
+      "title": "Product Owner",
+      "company": "3D7 Technologies",
+      "startDate": "April 2024",
+      "endDate": "Present",
+      "summary": "Led the design, development and deployment for two AI product (https://requstory.com (B2C) and https://docuhelp.ai (B2B))including technical discussions with business and programme stakeholders, to define and agree scope, timelines and deliverables for the solution. Deliverables included high level and detailed technical design documents, data models, architectural diagrams and system integration.",
+      "highlights": [
+        "Overseen end-to-end development and deployment: I coordinated technical discussions with stakeholders to define the scope, timelines, and deliverables for Requstory, which resulted in a product used by over 1,000 product managers and business analysts in its first year.",
+        "Collaborated across teams and stakeholders: I worked closely with offshore development teams, testers, and programme stakeholders to ensure a smooth rollout of Docuhelp, which has processed over 5,000 documents for businesses since its launch.",
+        "Designed and delivered technical solutions: I created high-level and detailed technical design documents, data models, and system integration plans to support the development of scalable and efficient solutions."
       ]
     },
     {
-      "role": "Operations Assistant",
-      "company": "Brightside Retail",
-      "start": "2022-09",
-      "end": "2024-02",
-      "bullets": [
-        "Maintained stock records for 3 stores using Excel",
-        "Flagged recurring stock errors that cut write-offs by 15% over six months"
+      "title": "Lead Business Analyst",
+      "company": "RAC Limited",
+      "startDate": "February 2023",
+      "endDate": "April 2024",
+      "summary": "Championed the development of business requirement and solution designs for the data workstream using agile methodology, delivering 20% improvement in data response time and 40% increase in data integration effectiveness.",
+      "highlights": [
+        "Consolidated data from business units, conducted in-depth analysis to optimise marketing data; migrated Sharepoint processes to database and stored procedures, all resulting in improved data products that are easy to access and use.",
+        "Formulated a data governance blueprint by integrating agreed-upon procedures, which optimised data flows based on business process modelling (BPMN) resulting in enhanced decision-making processes.",
+        "Analysis and implementation of the migration of various datasets including (Agresso-Unit4) from on-prem database to cloud(Azure)",
+        "Gathered requirements and evaluated new features for the telephony upgrade project that moved the company to the latest Cisco version."
       ]
-    }
-  ],
-  "projects": [
-    {
-      "name": "AI CV Chatbot",
-      "description": "This site: a CV with a chatbot and a job-application agent, built with GitHub Pages, GitHub Actions and free models on OpenRouter.",
-      "tech": ["GitHub Pages", "GitHub Actions", "OpenRouter"],
-      "url": ""
-    }
-  ],
-  "education": [
-    {
-      "qualification": "BSc Business Management",
-      "institution": "University of Salford",
-      "year": "2022"
     }
   ]
 }
