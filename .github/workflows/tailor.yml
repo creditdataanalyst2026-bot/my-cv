@@ -1,0 +1,40 @@
+name: Tailor my application
+
+on:
+  workflow_dispatch:
+    inputs:
+      company:
+        description: Company
+        required: true
+      role:
+        description: Job title
+        required: true
+      job_ad:
+        description: Job ad (paste the full text)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  tailor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the agent
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          COMPANY: ${{ inputs.company }}
+          ROLE: ${{ inputs.role }}
+          JOB_AD: ${{ inputs.job_ad }}
+        run: python scripts/tailor.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: application-pack
+          path: out/application.md
