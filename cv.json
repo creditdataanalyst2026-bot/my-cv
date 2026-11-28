@@ -1,11 +1,10 @@
 {
   "name": "Richard Awe",
-  "contact": {
-    "phone": "07947292051",
-    "email": "richard3d7@gmail.com"
-  },
-  "profile": "I have designed, managed and executed high-impact projects for major institutions in the UK, overseeing enterprise migrations, regulatory projects, solutions that reduced operational costs and increased client retention. I have completed projects in agile and waterfall environments, adopting software development lifecycle and strategic planning, achieving significant improvement in project delivery timelines and enhancing stakeholder relationships through clear communication. I have managed teams in diverse roles, fostering seamless communication between business and technical units while initiating a streamlined operational process that resulted in reduction in time-to-market for new products. I define my tasks with metrics ensuring the business goal is not lost in the design, development, delivery or distribution process.",
-  "keySkills": [
+  "email": "richard3d7@gmail.com",
+  "phone": "07947292051",
+  "location": "United Kingdom",
+  "summary": "I have designed, managed and executed high-impact projects for major institutions in the UK, overseeing enterprise migrations, regulatory projects, solutions that reduced operational costs and increased client retention. I have completed projects in agile and waterfall environments, adopting software development lifecycle and strategic planning, achieving significant improvement in project delivery timelines and enhancing stakeholder relationships through clear communication. I have managed teams in diverse roles, fostering seamless communication between business and technical units while initiating a streamlined operational process that resulted in reduction in time-to-market for new products. I define my tasks with metrics ensuring the business goal is not lost in the design, development, delivery or distribution process.",
+  "skills": [
     "Solution Design and Architecture",
     "Change Management",
     "Team Leadership, Coaching and Mentoring",
@@ -39,5 +38,6 @@
       "start": "February 2023",
       "end": "April 2024"
     }
-  ]
+  ],
+  "education": []
 }
