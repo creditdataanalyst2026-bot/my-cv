@@ -15,29 +15,29 @@
   ],
   "experience": [
     {
-      "title": "Product Owner",
       "company": "3D7 Technologies",
-      "startDate": "April 2024",
-      "endDate": "Present",
       "summary": "Led the design, development and deployment for two AI product (https://requstory.com (B2C) and https://docuhelp.ai (B2B))including technical discussions with business and programme stakeholders, to define and agree scope, timelines and deliverables for the solution. Deliverables included high level and detailed technical design documents, data models, architectural diagrams and system integration.",
       "highlights": [
         "Overseen end-to-end development and deployment: I coordinated technical discussions with stakeholders to define the scope, timelines, and deliverables for Requstory, which resulted in a product used by over 1,000 product managers and business analysts in its first year.",
         "Collaborated across teams and stakeholders: I worked closely with offshore development teams, testers, and programme stakeholders to ensure a smooth rollout of Docuhelp, which has processed over 5,000 documents for businesses since its launch.",
         "Designed and delivered technical solutions: I created high-level and detailed technical design documents, data models, and system integration plans to support the development of scalable and efficient solutions."
-      ]
+      ],
+      "role": "Product Owner",
+      "start": "April 2024",
+      "end": "Present"
     },
     {
-      "title": "Lead Business Analyst",
       "company": "RAC Limited",
-      "startDate": "February 2023",
-      "endDate": "April 2024",
       "summary": "Championed the development of business requirement and solution designs for the data workstream using agile methodology, delivering 20% improvement in data response time and 40% increase in data integration effectiveness.",
       "highlights": [
         "Consolidated data from business units, conducted in-depth analysis to optimise marketing data; migrated Sharepoint processes to database and stored procedures, all resulting in improved data products that are easy to access and use.",
         "Formulated a data governance blueprint by integrating agreed-upon procedures, which optimised data flows based on business process modelling (BPMN) resulting in enhanced decision-making processes.",
         "Analysis and implementation of the migration of various datasets including (Agresso-Unit4) from on-prem database to cloud(Azure)",
         "Gathered requirements and evaluated new features for the telephony upgrade project that moved the company to the latest Cisco version."
-      ]
+      ],
+      "role": "Lead Business Analyst",
+      "start": "February 2023",
+      "end": "April 2024"
     }
   ]
 }
